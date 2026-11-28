@@ -482,7 +482,7 @@ const SkillMapPage = () => {
             Для этой профессии пока не добавлены навыки.
           </div>
         ) : (
-          <div className="skill-map-viewport">
+          <div className="skill-map-viewport skill-map-paper">
             <div
               className="skill-map-board"
               ref={mapRef}

@@ -414,13 +414,16 @@ h2 {
   color: #53663c;
 }
 
+.skill-map-paper {
+  background-color: #f8f0e5;
+  background-image: radial-gradient(#d9c6ae 0.7px, transparent 0.7px);
+  background-size: 19px 19px;
+}
+
 .skill-map-viewport {
   overflow-x: auto;
   border: 1px solid #e8d9c6;
   border-radius: 1.25rem;
-  background-color: #f8f0e5;
-  background-image: radial-gradient(#d9c6ae 0.7px, transparent 0.7px);
-  background-size: 19px 19px;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 10px 28px rgb(88 56 26 / 5%);
   scrollbar-color: #c9aa87 #f2e7d8;
   scrollbar-width: thin;

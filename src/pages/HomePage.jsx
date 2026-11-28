@@ -72,8 +72,8 @@ const HomePage = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-xl border border-[#bd6a4e] bg-[#edb194] p-4 sm:p-6">
-          <div className="flex items-center justify-between border-b border-[#bd6a4e]/60 pb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#743a29] sm:text-xs">
+        <div className="skill-map-paper relative mx-auto w-full max-w-xl border border-[#e6d6c7] p-4 sm:p-6">
+          <div className="flex items-center justify-between border-b border-[#d3bead]/70 pb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 sm:text-xs">
             <span>Схема развития</span>
             <span>SkillMap / 01</span>
           </div>
@@ -84,11 +84,11 @@ const HomePage = () => {
               preserveAspectRatio="none"
               className="absolute inset-0 size-full"
             >
-              <path d="M25 29 L50 55 L75 29 M25 71 L50 55 L75 71" fill="none" stroke="#a64c30" strokeWidth="0.7" />
-              <circle cx="25" cy="29" r="1.3" fill="#a64c30" />
-              <circle cx="75" cy="29" r="1.3" fill="#a64c30" />
-              <circle cx="25" cy="71" r="1.3" fill="#a64c30" />
-              <circle cx="75" cy="71" r="1.3" fill="#a64c30" />
+              <path d="M25 29 L50 55 L75 29 M25 71 L50 55 L75 71" fill="none" stroke="#c9b8a5" strokeWidth="0.7" />
+              <circle cx="25" cy="29" r="1.3" fill="#c9b8a5" />
+              <circle cx="75" cy="29" r="1.3" fill="#c9b8a5" />
+              <circle cx="25" cy="71" r="1.3" fill="#c9b8a5" />
+              <circle cx="75" cy="71" r="1.3" fill="#c9b8a5" />
             </svg>
             {skillNodes.map((node) => (
               <div
@@ -96,7 +96,7 @@ const HomePage = () => {
                 className={`absolute ${node.className} border px-3 py-3 shadow-[0_3px_0_rgba(80,35,20,0.12)] sm:px-4 sm:py-3.5 ${
                   node.primary
                     ? 'w-[46%] border-[#71301f] bg-[#883b27] text-[#fff5eb]'
-                    : 'w-[40%] border-[#b96d50] bg-[#fff4e9] text-slate-900'
+                    : 'w-[40%] border-[#d3bead] bg-[#fffaf4] text-slate-900'
                 }`}
               >
                 <p className="text-sm font-semibold sm:text-base">{node.label}</p>
@@ -108,7 +108,7 @@ const HomePage = () => {
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between border-t border-[#bd6a4e]/60 pt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#743a29] sm:text-xs">
+          <div className="flex items-center justify-between border-t border-[#d3bead]/70 pt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 sm:text-xs">
             <span>Навыки</span>
             <span>Опыт</span>
             <span>Рост</span>
