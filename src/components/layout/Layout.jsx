@@ -75,7 +75,6 @@ const Layout = ({ children }) => {
               >
                 <LogIn aria-hidden="true" size={16} />
                 <span>Войти</span>
-                <ArrowRight aria-hidden="true" className="hidden sm:block" size={15} />
               </Link>
             )}
           </div>
