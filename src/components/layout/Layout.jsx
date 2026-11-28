@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight, LogIn, LogOut, Map } from 'lucide-react';
+import { LogIn, LogOut, Map } from 'lucide-react';
 import { getApiError } from '../../api/client';
 import { useAuth } from '../../context/useAuth';
 
@@ -75,7 +75,6 @@ const Layout = ({ children }) => {
               >
                 <LogIn aria-hidden="true" size={16} />
                 <span>Войти</span>
-                <ArrowRight aria-hidden="true" className="hidden sm:block" size={15} />
               </Link>
             )}
           </div>
