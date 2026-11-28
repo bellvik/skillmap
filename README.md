@@ -35,7 +35,7 @@ docker compose up -d --build
 
 ## Деплой
 
-GitHub Actions запускает проверки для pull request и push в `main`; после успешного push в `main` (или ручного запуска workflow) приложение развёртывается на VPS. Для SSH нужен repository secret `VPS_SSH_PRIVATE_KEY` с отдельным deploy-ключом. Не используйте личный ключ администратора и не сохраняйте ключ в репозитории.
+GitHub Actions запускает проверки для pull request и push в `main`; после успешного push в `main` (или ручного запуска workflow) приложение публикуется в GitHub Container Registry и развёртывается на VPS. Для SSH нужен repository secret `VPS_SSH_PRIVATE_KEY` с отдельным deploy-ключом. Не используйте личный ключ администратора и не сохраняйте ключ в репозитории. Доступ к GHCR выдаётся на время деплоя через `GITHUB_TOKEN`; отдельные registry-credentials на VPS не нужны.
 
 ## API и резервная копия
 

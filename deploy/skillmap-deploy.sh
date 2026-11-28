@@ -9,6 +9,29 @@ flock -n 9 || {
 
 cd /opt/skillmap
 
+read -r remote_image || {
+  echo "Missing image reference." >&2
+  exit 1
+}
+read -r registry_user || {
+  echo "Missing registry username." >&2
+  exit 1
+}
+read -r registry_token || {
+  echo "Missing registry token." >&2
+  exit 1
+}
+
+if [[ ! "$remote_image" =~ ^ghcr\.io/bellvik/skillmap:[0-9a-f]{40}$ ]]; then
+  echo "Invalid image reference." >&2
+  exit 1
+fi
+
+if [[ -z "$registry_user" || -z "$registry_token" ]]; then
+  echo "Registry credentials must not be empty." >&2
+  exit 1
+fi
+
 image=skillmap-skillmap:latest
 previous=skillmap-skillmap:previous
 has_previous=false
@@ -18,7 +41,19 @@ if docker image inspect "$image" >/dev/null 2>&1; then
   has_previous=true
 fi
 
-gzip -dc | docker load
+docker_config=$(mktemp -d)
+chmod 700 "$docker_config"
+trap 'rm -rf -- "$docker_config"' EXIT
+export DOCKER_CONFIG="$docker_config"
+
+printf '%s' "$registry_token" | docker login ghcr.io --username "$registry_user" --password-stdin
+unset registry_token
+docker pull "$remote_image"
+docker tag "$remote_image" "$image"
+
+rm -rf -- "$docker_config"
+trap - EXIT
+unset DOCKER_CONFIG
 
 wait_for_health() {
   local attempt container health state
